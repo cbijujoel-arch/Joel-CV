@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joel CV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-slate-100 text-slate-800">
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+          <div class="brand-wrap">
+            <div class="brand-mark">J</div>
+            <div>
+              <h1 class="brand-name">Joel C Beju</h1>
+              <p class="brand-tag">AI Resume Studio</p>
+            </div>
+          </div>
+          <nav class="nav-cluster">
+            <button class="tab-btn active" data-tab="builder">Resume Builder</button>
+            <button class="tab-btn" data-tab="analyzer">ATS Analyser</button>
+          </nav>
+        </div>
+      </header>
+
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
+        <div id="backend-status" class="hidden mb-4 rounded-lg border px-4 py-3 text-sm font-medium"></div>
+
+        <section class="hero-panel mb-8">
+          <div class="hero-content">
+            <div class="hero-copy">
+              <span class="eyebrow">AI-powered career growth platform</span>
+              <h2>Turn your experience into a resume that hiring teams actually notice.</h2>
+              <p>
+                Joel C Beju helps professionals craft high-impact resumes, optimise for ATS keyword performance,
+                and export polished PDF versions in minutes.
+              </p>
+              <div class="hero-actions">
+                <button class="hero-btn primary" data-tab-action="builder">Build Resume</button>
+                <button class="hero-btn secondary" data-tab-action="analyzer">ATS Analyser</button>
+              </div>
+              <div class="hero-metrics">
+                <div>
+                  <strong>96%</strong>
+                  <span>Average ATS fit</span>
+                </div>
+                <div>
+                  <strong>3x</strong>
+                  <span>Faster editing</span>
+                </div>
+                <div>
+                  <strong>1-click</strong>
+                  <span>PDF download</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <div class="mini-card resume-card">
+                <div class="mini-header">
+                  <span class="dot blue"></span>
+                  <span class="dot amber"></span>
+                  <span class="dot green"></span>
+                </div>
+                <div class="mini-body">
+                  <div class="mini-title">Joel C Beju</div>
+                  <div class="mini-role">Senior Product Strategist</div>
+                  <div class="mini-list">
+                    <span>AI Resume</span>
+                    <span>ATS</span>
+                    <span>Growth</span>
+                  </div>
+                  <div class="mini-score">
+                    <span>ATS score</span>
+                    <strong>97%</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="feature-strip">
+          <div class="feature-card">
+            <span class="feature-icon">⚡</span>
+            <h3>AI bullet enhancement</h3>
+            <p>Transform weak bullets into quantified, achievement-led statements.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">📊</span>
+            <h3>ATS keyword scoring</h3>
+            <p>Identify missing keywords and improve alignment with target roles.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">📄</span>
+            <h3>PDF export</h3>
+            <p>Download clean, recruiter-friendly resumes in a single click.</p>
+          </div>
+        </section>
+
+        <section id="builder-tab" class="tab-panel">
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+            <div class="space-y-6">
+              <div class="card">
+                <h2 class="section-title">Personal Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <label class="field">
+                    <span>Full Name</span>
+                    <input type="text" id="name" placeholder="Joel Smith" />
+                  </label>
+                  <label class="field">
+                    <span>Professional Title</span>
+                    <input type="text" id="title" placeholder="Senior Product Manager" />
+                  </label>
+                  <label class="field">
+                    <span>Email</span>
+                    <input type="email" id="email" placeholder="joel@example.com" />
+                  </label>
+                  <label class="field">
+                    <span>Phone</span>
+                    <input type="text" id="phone" placeholder="+1 (555) 123-4567" />
+                  </label>
+                  <label class="field">
+                    <span>Location</span>
+                    <input type="text" id="location" placeholder="New York, NY" />
+                  </label>
+                  <label class="field">
+                    <span>Website</span>
+                    <input type="text" id="website" placeholder="www.joelsmith.dev" />
+                  </label>
+                  <label class="field md:col-span-2">
+                    <span>LinkedIn</span>
+                    <input type="text" id="linkedin" placeholder="linkedin.com/in/joelsmith" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 class="section-title">Professional Summary</h2>
+                <textarea id="summary" rows="4" placeholder="Write a concise summary highlighting your experience, strengths, and value proposition."></textarea>
+              </div>
+
+              <div class="card">
+                <h2 class="section-title">Experience</h2>
+                <div id="experience-list" class="space-y-4"></div>
+                <button class="secondary-btn mt-4" id="add-experience">Add Experience</button>
+              </div>
+
+              <div class="card">
+                <h2 class="section-title">Education</h2>
+                <div id="education-list" class="space-y-4"></div>
+                <button class="secondary-btn mt-4" id="add-education">Add Education</button>
+              </div>
+
+              <div class="card">
+                <h2 class="section-title">Skills</h2>
+                <textarea id="skills" rows="3" placeholder="Python, FastAPI, SQL, Product Strategy, Team Leadership"></textarea>
+              </div>
+
+              <div class="card">
+                <h2 class="section-title">Projects</h2>
+                <div id="projects-list" class="space-y-4"></div>
+                <button class="secondary-btn mt-4" id="add-project">Add Project</button>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <div class="card">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <h2 class="section-title mb-0">Live Preview</h2>
+                  <button id="download-pdf" class="primary-btn">Download PDF</button>
+                </div>
+                <div id="resume-preview" class="preview-panel"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="analyzer-tab" class="tab-panel hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="card">
+              <h2 class="section-title">Resume Upload</h2>
+              <label class="upload-zone" for="resume-upload">
+                <input type="file" id="resume-upload" accept="application/pdf" class="hidden" />
+                <div class="text-center">
+                  <div class="text-4xl mb-3">📄</div>
+                  <p class="font-semibold">Drop your PDF here</p>
+                  <p class="text-sm text-slate-500 mt-1">or click to browse</p>
+                </div>
+              </label>
+              <p id="upload-status" class="mt-3 text-sm text-slate-500">No file selected.</p>
+
+              <div class="mt-6">
+                <label class="field">
+                  <span>Job Description</span>
+                  <textarea id="job-description" rows="10" placeholder="Paste the job description here..."></textarea>
+                </label>
+              </div>
+
+              <button id="analyze-btn" class="primary-btn w-full mt-4">Analyse Resume</button>
+            </div>
+
+            <div class="space-y-6">
+              <div class="card score-card">
+                <div class="score-header">
+                  <h2 class="section-title mb-0">ATS Score</h2>
+                  <span id="score-badge" class="score-badge">0%</span>
+                </div>
+                <div class="score-meter-wrap">
+                  <div id="score-meter" class="score-meter" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 class="section-title">Keyword Match</h2>
+                <div id="matched-keywords" class="chip-group"></div>
+              </div>
+
+              <div class="card">
+                <h2 class="section-title">Missing Keywords</h2>
+                <div id="missing-keywords" class="chip-group"></div>
+              </div>
+
+              <div class="card">
+                <h2 class="section-title">Strengths</h2>
+                <ul id="strengths-list" class="list-disc pl-5 text-sm text-slate-700 space-y-2"></ul>
+              </div>
+
+              <div class="card">
+                <h2 class="section-title">Improvements</h2>
+                <ul id="improvements-list" class="list-disc pl-5 text-sm text-slate-700 space-y-2"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div class="footer-grid">
+            <div>
+              <div class="brand-wrap footer-brand">
+                <div class="brand-mark">J</div>
+                <div>
+                  <h3 class="brand-name">Joel C Beju</h3>
+                  <p class="brand-tag">AI Resume Studio</p>
+                </div>
+              </div>
+              <p class="footer-copy">Build sharper resumes, improve ATS fit, and move your next opportunity forward.</p>
+            </div>
+            <div>
+              <h4>Product</h4>
+              <ul>
+                <li>Resume Builder</li>
+                <li>ATS Analyser</li>
+                <li>PDF Export</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Features</h4>
+              <ul>
+                <li>AI Writing</li>
+                <li>Keyword Matching</li>
+                <li>Career Insights</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Company</h4>
+              <ul>
+                <li>About</li>
+                <li>Privacy</li>
+                <li>Contact</li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© 2026 Joel C Beju</span>
+            <span>Built for recruiters, career changers, and growth-minded professionals.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/builder.js"></script>
+    <script src="js/analyzer.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
